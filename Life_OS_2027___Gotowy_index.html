@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Life OS 2027 — Ivory Taupe</title>
+  <!-- Ikona i tryb aplikacji na iPhone (PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Life OS 2027" />
+  <meta name="theme-color" content="#FAF6EC" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6EC',
+            sand: '#E6D8C8',
+            'sand-soft': '#F3ECE2',
+            taupe: '#A89A8C',
+            espresso: '#3A3732',
+            'espresso-muted': '#6B655D',
+            card: '#FDFBF7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 34px -14px rgba(58, 55, 50, 0.14)',
+            card: '0 4px 18px -6px rgba(58, 55, 50, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Motyw jasny: Ivory Taupe */
+    body {
+      background-color: #FAF6EC;
+      color: #3A3732;
+      background-image:
+        radial-gradient(ellipse 85% 75% at 98% 2%, #3A3732 0%, #554B43 22%, rgba(168, 154, 140, 0.65) 50%, rgba(230, 216, 200, 0.15) 74%, transparent 100%),
+        radial-gradient(ellipse 70% 60% at 15% 88%, #FAF6EC 0%, #F3ECE2 40%, rgba(230, 216, 200, 0.55) 75%, transparent 100%),
+        linear-gradient(135deg, #FAF6EC 0%, #EDE2D4 38%, #C4B4A3 68%, #6B5F55 92%, #3A3732 100%);
+      background-attachment: fixed;
+    }
+
+    /* Motyw ciemny: Espresso Dark Mode */
+    body.dark-mode {
+      background-color: #1F1C19;
+      color: #F3EDE3;
+      background-image:
+        radial-gradient(ellipse 85% 75% at 95% 5%, #4A423B 0%, #2C2723 45%, #1A1715 100%);
+    }
+
+    .silk-wave {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+      filter: blur(28px);
+    }
+    body.dark-mode .silk-wave { opacity: 0.16; }
+
+    .glass-card {
+      background: rgba(250, 246, 236, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 36px -14px rgba(58, 55, 50, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    body.dark-mode .glass-card {
+      background: rgba(42, 38, 34, 0.72);
+      border-color: rgba(230, 216, 200, 0.14);
+      box-shadow: 0 12px 36px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-panel {
+      background: rgba(250, 246, 236, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+    body.dark-mode .glass-panel {
+      background: rgba(31, 28, 25, 0.84);
+      border-color: rgba(230, 216, 200, 0.12);
+    }
+
+    .glass-pill {
+      background: rgba(250, 246, 236, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+    }
+    body.dark-mode .glass-pill {
+      background: rgba(58, 52, 46, 0.65);
+      border-color: rgba(230, 216, 200, 0.15);
+    }
+
+    .soft-input {
+      background: rgba(250, 246, 236, 0.75);
+      border: 1px solid rgba(168, 154, 140, 0.35);
+      color: #3A3732;
+    }
+    .soft-input:focus { outline: none; border-color: #A89A8C; }
+    body.dark-mode .soft-input {
+      background: rgba(28, 25, 22, 0.72);
+      border-color: rgba(230, 216, 200, 0.2);
+      color: #F3EDE3;
+    }
+
+    .btn-primary {
+      background: #3A3732;
+      color: #FAF6EC;
+    }
+    body.dark-mode .btn-primary {
+      background: #E6D8C8;
+      color: #2C2723;
+    }
+
+    .text-muted { color: #6B655D; }
+    body.dark-mode .text-muted { color: #C6BBB0; }
+
+    .text-soft { color: #A89A8C; }
+    body.dark-mode .text-soft { color: #9F9387; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E6D8C8;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3A3732;
+      cursor: pointer;
+      border: 3px solid #FAF6EC;
+      box-shadow: 0 2px 6px rgba(58, 55, 50, 0.25);
+    }
+    body.dark-mode input[type="range"]::-webkit-slider-thumb {
+      background: #E6D8C8;
+      border-color: #2A2622;
+    }
+
+    .breath-circle {
+      transition: transform 3.5s ease-in-out, opacity 3.5s ease-in-out;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pb-safe {
+      padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 1024px) {
+      .pb-safe { padding-bottom: 2.5rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased relative">
+
+  <!-- Subtelna świetlista fala w tle -->
+  <svg class="silk-wave" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <path d="M-120 680 C 260 610, 560 520, 820 260 C 980 100, 1180 20, 1560 -40 L 1560 960 L -120 960 Z" fill="url(#silkLight)" />
+    <path d="M-80 620 C 310 560, 610 470, 860 220" stroke="#FFFDF8" stroke-width="46" stroke-linecap="round" opacity="0.55" />
+    <defs>
+      <linearGradient id="silkLight" x1="0" y1="900" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FAF6EC" stop-opacity="0.85" />
+        <stop offset="48%" stop-color="#E6D8C8" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#3A3732" stop-opacity="0.18" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Toast powiadomień (bez alert()) -->
+  <div id="toast" class="fixed top-4 right-4 z-[100] hidden max-w-sm rounded-full bg-espresso/95 backdrop-blur-md text-ivory px-5 py-3 text-xs sm:text-sm shadow-soft border border-white/20 flex items-center gap-2.5 fade-in">
+    <i data-lucide="moon-star" class="w-4 h-4 text-sand shrink-0"></i>
+    <span id="toast-message">Zapisano zmiany</span>
+  </div>
+
+  <div class="flex min-h-screen relative z-10">
+    <!-- SIDEBAR DESKTOP -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 glass-panel border-r px-5 py-7 justify-between z-30">
+      <div>
+        <!-- Księżycowe logo -->
+        <div class="flex items-center gap-3 px-2 mb-8">
+          <div class="w-10 h-10 rounded-full glass-pill flex items-center justify-center shadow-card">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+              <path d="M18 4l.5 1.5L20 6l-1.5.5L18 8l-.5-1.5L16 6l1.5-.5L18 4z" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-serif text-2xl font-semibold tracking-tight block">Life OS</span>
+            <span class="text-[10px] tracking-[0.22em] text-soft uppercase block mt-0.5">2027</span>
+          </div>
+        </div>
+
+        <nav id="desktop-nav" class="space-y-1.5"></nav>
+      </div>
+
+      <!-- Narzędzia na dole -->
+      <div class="space-y-2 pt-5 border-t border-white/40">
+        <button onclick="toggleDarkMode()" class="w-full flex items-center justify-between px-4 py-2 rounded-full glass-pill text-xs font-medium hover:opacity-85 transition">
+          <span class="flex items-center gap-2">
+            <i data-lucide="moon" class="w-3.5 h-3.5 text-soft"></i>
+            Motyw
+          </span>
+          <span id="theme-label" class="text-[11px] text-soft">Ivory</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="exportData()" class="px-3 py-2 rounded-full glass-pill text-[11px] font-medium hover:opacity-85 transition flex items-center justify-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Eksport
+          </button>
+          <label class="cursor-pointer px-3 py-2 rounded-full glass-pill text-[11px] font-medium hover:opacity-85 transition flex items-center justify-center gap-1">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+            <input type="file" accept="application/json" class="hidden" onchange="importData(event)" />
+          </label>
+        </div>
+
+        <p class="text-[10px] text-soft text-center pt-1">Dane zapisują się lokalnie na Twoim urządzeniu</p>
+      </div>
+    </aside>
+
+    <!-- GŁÓWNA ZAWARTOŚĆ -->
+    <main class="flex-1 lg:pl-64 w-full">
+      <!-- Górny pasek mobilny -->
+      <header class="lg:hidden sticky top-0 z-20 glass-panel border-b px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full glass-pill flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-serif text-xl font-semibold block">Life OS 2027</span>
+            <span id="mobile-header-sub" class="text-[10px] text-soft uppercase tracking-wider">Dziś</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleDarkMode()" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center" title="Zmień motyw">
+            <i data-lucide="sun-moon" class="w-4 h-4"></i>
+          </button>
+          <button onclick="exportData()" class="w-8 h-8 rounded-full glass-pill flex items-center justify-center" title="Eksport JSON">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 lg:pt-9 pb-safe">
+        <div id="view-container"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- DOLNA NAWIGACJA MOBILNA -->
+  <nav id="mobile-nav" class="lg:hidden fixed bottom-3 inset-x-3 z-40 glass-panel rounded-full border px-2 py-1.5 flex items-center justify-around shadow-soft"></nav>
+
+  <!-- PŁYWAJĄCY PRZYCISK ASYSTENTA AI -->
+  <button id="floating-assistant-btn" onclick="switchTab('assistant')" title="Napisz do Asystenta"
+    class="fixed bottom-20 lg:bottom-7 right-4 lg:right-7 z-40 w-13 h-13 p-3.5 rounded-full btn-primary shadow-soft border border-white/25 flex items-center justify-center hover:scale-105 active:scale-95 transition">
+    <i data-lucide="message-circle-heart" class="w-6 h-6"></i>
+  </button>
+
+  <script>
+    // =========================================================================
+    // CZYSTY STAN STARTOWY (bez wpisanych danych osobowych)
+    // =========================================================================
+    const STORAGE_KEY = 'life_os_2027_clean_v1';
+
+    const DAILY_WORDS = [
+      { word: 'Łagodność', quote: 'Nie musisz dziś wszystkiego udowadniać. Wystarczy zrobić to, co naprawdę ma znaczenie — we własnym tempie.' },
+      { word: 'Przestrzeń', quote: 'To, z czego dziś świadomie zrezygnujesz, robi miejsce na to, co naprawdę Cię karmi.' },
+      { word: 'Konsekwencja', quote: 'Małe, czułe kroki powtarzane każdego dnia tworzą rok, z którego będziesz dumna.' },
+      { word: 'Odnowa', quote: 'Odpoczynek nie jest nagrodą po wyczerpaniu. Jest częścią drogi do siły i jasności umysłu.' },
+      { word: 'Zaufanie', quote: 'Nawet jeśli dziś masz mniej energii, Twoje długofalowe cele wciąż są bezpieczne i na Ciebie czekają.' },
+      { word: 'Uważność', quote: 'Wszystko, czego potrzebujesz, by poczuć się dobrze, często zaczyna się od jednego spokojnego oddechu.' },
+      { word: 'Światło', quote: 'Szukaj prostoty w planach i ciepła w relacjach. To wystarczy na piękny dzień.' }
+    ];
+
+    const DEFAULT_STATE = {
+      activeTab: 'today',
+      darkMode: false,
+      dailyWordIndex: 0,
+      customDailyWord: '',
+      checkIn: {
+        energy: 3,
+        healthStatus: 'Zdrowa', // 'Zdrowa' | 'Zmęczona' | 'Chora'
+        onPeriod: false,
+        periodDay: 1,
+        periodFlow: 'Umiarkowany'
+      },
+      health: {
+        sleepHours: 0,
+        bodyBattery: 0,
+        steps: 0,
+        stepsGoal: 10000,
+        recordsNote: '',
+        gearNote: ''
+      },
+      tasks: [],
+      goals: [],
+      runs: [],
+      mindfulness: {
+        morningIntention: '',
+        eveningReflection: '',
+        gratitude: ['', '', '']
+      },
+      visionBoard: [],
+      finance: {
+        monthlyBudget: 0,
+        expenses: []
+      },
+      chatHistory: [
+        {
+          id: 'm1',
+          sender: 'ai',
+          text: 'Cześć! Jestem Twoim spokojnym asystentem na 2027 rok. Analizuję wyłącznie dane, które wpiszesz w tym planerze.\n\nMożesz napisać np.:\n• „Dodaj zadanie: kupić herbatę”\n• „Mam okres”\n• „Jestem zmęczona”\n• „Przełóż bieg na jutro”\n• „Podsumuj moje wydatki”',
+          time: 'Teraz'
+        }
+      ]
+    };
+
+    const NAV_ITEMS = [
+      { id: 'today', label: 'Dziś', icon: 'sun' },
+      { id: 'goals', label: 'Cele 2027', icon: 'target' },
+      { id: 'running', label: 'Bieganie', icon: 'activity' },
+      { id: 'mindfulness', label: 'Mindfulness', icon: 'wind' },
+      { id: 'vision', label: 'Vision Board', icon: 'image' },
+      { id: 'expenses', label: 'Wydatki', icon: 'wallet' },
+      { id: 'assistant', label: 'Asystent', icon: 'message-circle-heart' }
+    ];
+
+    let state = loadState();
+    let pendingVisionImageBase64 = '';
+    let breathRunning = false;
+    let breathTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          checkIn: { ...DEFAULT_STATE.checkIn, ...(parsed.checkIn || {}) },
+          health: { ...DEFAULT_STATE.health, ...(parsed.health || {}) },
+          mindfulness: { ...DEFAULT_STATE.mindfulness, ...(parsed.mindfulness || {}) },
+          finance: { ...DEFAULT_STATE.finance, ...(parsed.finance || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Brak miejsca w pamięci przeglądarki (usuń stare zdjęcia)');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+      showToast(state.darkMode ? 'Włączono motyw Espresso Dark' : 'Włączono motyw Ivory Taupe');
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', !!state.darkMode);
+      const label = document.getElementById('theme-label');
+      if (label) label.textContent = state.darkMode ? 'Espresso' : 'Ivory';
+    }
+
+    function exportData() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `life-os-2027-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Pobrano kopię zapasową JSON');
+      } catch (e) {
+        showToast('Nie udało się wyeksportować danych');
+      }
+    }
+
+    function importData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+          saveState();
+          applyTheme();
+          render();
+          showToast('Wczytano kopię zapasową');
+        } catch (err) {
+          showToast('Nieprawidłowy plik JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // NAWIGACJA
+    // =========================================================================
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-sm transition ${
+              active ? 'btn-primary font-medium shadow-card' : 'text-muted hover:opacity-80'
+            }">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="flex flex-col items-center justify-center px-1.5 py-1 rounded-full min-w-[42px] transition ${
+              active ? '' : 'text-soft'
+            }">
+            <div class="p-1.5 rounded-full ${active ? 'btn-primary' : ''}">
+              <i data-lucide="${item.icon}" class="w-[17px] h-[17px]"></i>
+            </div>
+            <span class="text-[9px] mt-0.5 font-medium truncate max-w-[50px]">${item.label.split(' ')[0]}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeItem = NAV_ITEMS.find(i => i.id === state.activeTab);
+      const sub = document.getElementById('mobile-header-sub');
+      if (sub && activeItem) sub.textContent = activeItem.label;
+    }
+
+    function switchTab(tabId) {
+      if (breathRunning) stopBreathTimer();
+      state.activeTab = tabId;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // LOGIKA INTELIGENTNEGO ASYSTENTA DNIA
+    // =========================================================================
+    function getAssistantAdvice() {
+      const { energy, healthStatus, onPeriod, periodDay, periodFlow } = state.checkIn;
+      const { sleepHours, bodyBattery } = state.health;
+      const suggestions = [];
+      let title = 'Twój rytm na dziś jest zrównoważony';
+      let summary = 'Zostaw sobie krótkie przerwy na wodę i oddech między zadaniami.';
+      const gentle = onPeriod || healthStatus === 'Chora' || healthStatus === 'Zmęczona' || energy <= 2 || (bodyBattery > 0 && bodyBattery < 50) || (sleepHours > 0 && sleepHours < 6.5);
+
+      if (healthStatus === 'Chora') {
+        title = 'Priorytetem jest zdrowie i regeneracja';
+        summary = 'Zaznaczyłaś chorobę. Odpuszczenie dzisiaj to inwestycja w szybszy powrót do sił.';
+        suggestions.push('Przełóż lub zamień trening na odpoczynek.', 'Odciąż dzień jednym kliknięciem poniżej.');
+      } else if (onPeriod) {
+        title = `Dzień ${periodDay} cyklu — bądź dziś dla siebie łagodna`;
+        summary = `Intensywność: ${periodFlow.toLowerCase()}. Dostosujmy plan do Twojego ciała.`;
+        suggestions.push('Zamień bieg na delikatny spacer lub rozciąganie.', 'Zadbaj o ciepło, nawodnienie i odpoczynek.');
+      } else if (gentle) {
+        title = 'Dzisiaj warto zdjąć nogę z gazu';
+        summary = `Energia: ${energy}/5. Wybierz tylko 1–2 najważniejsze rzeczy, resztę możesz przełożyć bez poczucia winy.`;
+        suggestions.push('Przenieś mniej pilne zadania na luźniejszy dzień.', 'Zadbaj o wcześniejszy sen.');
+      } else if (energy >= 4) {
+        title = 'Dobra energia na ważne kroki';
+        summary = 'To świetny moment na cele 2027, ale pamiętaj o przerwach i nawodnieniu.';
+        suggestions.push('Zacznij od jednego priorytetowego zadania.');
+      }
+      return { title, summary, suggestions, gentle };
+    }
+
+    function swapRunForWalk() {
+      let changed = false;
+      state.tasks = state.tasks.map(t => {
+        if ((t.tag === 'Bieganie' || t.title.toLowerCase().includes('bieg')) && !t.done && !t.title.toLowerCase().includes('spacer')) {
+          changed = true;
+          return { ...t, title: 'Łagodny spacer / rozciąganie (zamiana za bieg)' };
+        }
+        return t;
+      });
+      saveState();
+      render();
+      showToast(changed ? 'Zamieniono bieg na łagodny spacer' : 'Brak otwartego biegu w planie dnia');
+    }
+
+    function postponeLowPriorityTasks() {
+      const before = state.tasks.length;
+      state.tasks = state.tasks.filter(t => !(t.priority === 'low' && !t.done));
+      const removed = before - state.tasks.length;
+      saveState();
+      render();
+      showToast(removed > 0 ? `Odciążono dzień (usunięto ${removed} opcjonalnych zadań)` : 'Brak zadań opcjonalnych do przełożenia');
+    }
+
+    // =========================================================================
+    // WIDOK: DZIŚ
+    // =========================================================================
+    function renderToday() {
+      const word = DAILY_WORDS[state.dailyWordIndex % DAILY_WORDS.length];
+      const activeWord = state.customDailyWord || word.word;
+      const advice = getAssistantAdvice();
+      const doneCount = state.tasks.filter(t => t.done).length;
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-soft">Personal Life OS • 2027</p>
+              <h1 class="font-serif text-4xl sm:text-5xl font-medium mt-0.5 leading-none">Dzień dobry</h1>
+            </div>
+            <span class="text-xs text-muted glass-pill px-4 py-1.5 rounded-full self-start sm:self-auto">
+              Ukończono <strong>${doneCount}/${state.tasks.length}</strong> na dziś
+            </span>
+          </div>
+
+          <!-- Słowo na dziś -->
+          <section class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="max-w-xl space-y-2">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-soft">Słowo na dziś / Wróżba</p>
+              <h2 class="font-serif text-3xl sm:text-4xl italic font-medium">${activeWord}</h2>
+              ${!state.customDailyWord ? `<p class="text-sm text-muted leading-relaxed">„${word.quote}”</p>` : ''}
+              <input type="text" value="${state.customDailyWord || ''}" onchange="setCustomDailyWord(this.value)"
+                placeholder="Lub wpisz własną intencję na dziś..." class="w-full rounded-full soft-input px-4 py-1.5 text-xs mt-1" />
+            </div>
+            <button onclick="drawNewWord()" class="self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full glass-pill text-xs font-medium hover:opacity-80 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Losuj nowe
+            </button>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Check-in -->
+            <section class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <h3 class="font-serif text-2xl font-medium">Check-in dnia</h3>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-muted">Poziom energii</span>
+                  <span class="font-semibold">${state.checkIn.energy} / 5</span>
+                </div>
+                <input type="range" min="1" max="5" value="${state.checkIn.energy}"
+                  oninput="updateCheckIn('energy', Number(this.value))" class="w-full" />
+              </div>
+
+              <div>
+                <p class="text-xs text-muted mb-2">Samopoczucie</p>
+                <div class="grid grid-cols-3 gap-2">
+                  ${['Zdrowa', 'Zmęczona', 'Chora'].map(s => `
+                    <button onclick="updateCheckIn('healthStatus', '${s}')"
+                      class="py-2 rounded-full text-xs font-medium transition ${state.checkIn.healthStatus === s ? 'btn-primary' : 'glass-pill text-muted'}">
+                      ${s}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="rounded-2xl glass-pill p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-medium">Mam okres</p>
+                    <p class="text-[11px] text-soft">Asystent dopasuje sugestie</p>
+                  </div>
+                  <button onclick="updateCheckIn('onPeriod', ${!state.checkIn.onPeriod})"
+                    class="w-12 h-7 rounded-full p-1 transition ${state.checkIn.onPeriod ? 'bg-espresso' : 'bg-sand'}">
+                    <div class="w-5 h-5 rounded-full bg-ivory shadow transition-transform ${state.checkIn.onPeriod ? 'translate-x-5' : 'translate-x-0'}"></div>
+                  </button>
+                </div>
+                ${state.checkIn.onPeriod ? `
+                  <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/40">
+                    <select onchange="updateCheckIn('periodDay', Number(this.value))" class="rounded-full soft-input px-3 py-1.5 text-xs">
+                      ${[1,2,3,4,5,6,7].map(d => `<option value="${d}" ${state.checkIn.periodDay === d ? 'selected' : ''}>Dzień ${d}</option>`).join('')}
+                    </select>
+                    <select onchange="updateCheckIn('periodFlow', this.value)" class="rounded-full soft-input px-3 py-1.5 text-xs">
+                      ${['Lekki', 'Umiarkowany', 'Intensywny'].map(f => `<option value="${f}" ${state.checkIn.periodFlow === f ? 'selected' : ''}>${f}</option>`).join('')}
+                    </select>
+                  </div>
+                ` : ''}
+              </div>
+            </section>
+
+            <!-- Inteligentny asystent dnia -->
+            <section class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-soft mb-2">Inteligentny Asystent</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium leading-snug">${advice.title}</h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">${advice.summary}</p>
+                <ul class="mt-3 space-y-1.5">
+                  ${advice.suggestions.map(s => `<li class="text-sm flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-taupe mt-2 shrink-0"></span><span>${s}</span></li>`).join('')}
+                </ul>
+              </div>
+              ${advice.gentle ? `
+                <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/40">
+                  <button onclick="swapRunForWalk()" class="px-4 py-2 rounded-full btn-primary text-xs font-medium">Zamień bieg na spacer</button>
+                  <button onclick="postponeLowPriorityTasks()" class="px-4 py-2 rounded-full glass-pill text-xs font-medium">Odciąż dzień</button>
+                </div>
+              ` : ''}
+            </section>
+          </div>
+
+          <!-- Plan dnia -->
+          <section class="glass-card rounded-3xl p-5 sm:p-6">
+            <h3 class="font-serif text-2xl font-medium mb-4">Plan dnia</h3>
+            <form onsubmit="addTask(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+              <input id="new-task-title" type="text" required placeholder="Dodaj zadanie lub wydarzenie..." class="flex-1 rounded-full soft-input px-4 py-2.5 text-sm" />
+              <div class="flex gap-2">
+                <input id="new-task-time" type="time" value="12:00" class="rounded-full soft-input px-3 py-2 text-xs" />
+                <select id="new-task-priority" class="rounded-full soft-input px-3 py-2 text-xs">
+                  <option value="high">Ważne</option>
+                  <option value="medium" selected>Normalne</option>
+                  <option value="low">Opcjonalne</option>
+                </select>
+                <button type="submit" class="px-5 py-2 rounded-full btn-primary text-xs font-medium">Dodaj</button>
+              </div>
+            </form>
+            <div class="space-y-2">
+              ${state.tasks.length === 0 ? `<p class="text-sm text-soft text-center py-5">Masz czystą przestrzeń. Dodaj pierwsze zadanie na dziś.</p>` : state.tasks.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl glass-pill ${t.done ? 'opacity-60' : ''}">
+                  <button onclick="toggleTask('${t.id}')" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                    <span class="w-5 h-5 rounded-full border border-taupe flex items-center justify-center shrink-0 ${t.done ? 'btn-primary border-transparent' : ''}">
+                      ${t.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium truncate ${t.done ? 'line-through text-soft' : ''}">${t.title}</p>
+                      <p class="text-[11px] text-soft">${t.time || 'Dziś'} ${t.priority === 'low' ? '• opcjonalne' : ''}</p>
+                    </div>
+                  </button>
+                  <button onclick="deleteTask('${t.id}')" class="p-1.5 text-soft hover:opacity-100"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function drawNewWord() {
+      state.customDailyWord = '';
+      state.dailyWordIndex = (state.dailyWordIndex + 1) % DAILY_WORDS.length;
+      saveState(); render();
+    }
+    function setCustomDailyWord(val) { state.customDailyWord = val.trim(); saveState(); render(); }
+    function updateCheckIn(k, v) { state.checkIn[k] = v; saveState(); render(); }
+    function addTask(e) {
+      e.preventDefault();
+      state.tasks.push({
+        id: 't' + Date.now(),
+        title: document.getElementById('new-task-title').value.trim(),
+        time: document.getElementById('new-task-time').value,
+        priority: document.getElementById('new-task-priority').value,
+        tag: 'Planer',
+        done: false
+      });
+      saveState(); render(); showToast('Dodano zadanie');
+    }
+    function toggleTask(id) { state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); saveState(); render(); }
+    function deleteTask(id) { state.tasks = state.tasks.filter(t => t.id !== id); saveState(); render(); }
+
+    // =========================================================================
+    // WIDOK: CELE 2027
+    // =========================================================================
+    function renderGoals() {
+      const scopes = ['Roczne', 'Miesięczne', 'Tygodniowe'];
+      return `
+        <div class="space-y-5 fade-in">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-soft">Kierunek 2027</p>
+            <h1 class="font-serif text-4xl font-medium">Cele 2027</h1>
+          </div>
+
+          <form onsubmit="addGoal(event)" class="glass-card rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="goal-title" type="text" required placeholder="Wpisz swój cel..." class="sm:col-span-6 rounded-full soft-input px-4 py-2.5 text-sm" />
+            <select id="goal-scope" class="sm:col-span-3 rounded-full soft-input px-3 py-2.5 text-sm">
+              ${scopes.map(s => `<option value="${s}">${s}</option>`).join('')}
+            </select>
+            <button type="submit" class="sm:col-span-3 rounded-full btn-primary py-2.5 text-sm font-medium">Dodaj cel</button>
+          </form>
+
+          ${scopes.map(scope => {
+            const list = state.goals.filter(g => g.scope === scope);
+            return `
+              <section class="glass-card rounded-3xl p-5">
+                <h3 class="font-serif text-2xl font-medium mb-3">${scope}</h3>
+                <div class="space-y-3">
+                  ${list.length === 0 ? `<p class="text-xs text-soft">Brak celów w tej sekcji.</p>` : list.map(g => `
+                    <div class="p-4 rounded-2xl glass-pill">
+                      <div class="flex justify-between items-start gap-2">
+                        <p class="text-sm font-medium">${g.title}</p>
+                        <button onclick="deleteGoal('${g.id}')" class="text-soft"><i data-lucide="x" class="w-4 h-4"></i></button>
+                      </div>
+                      <div class="flex items-center gap-3 mt-2.5">
+                        <div class="flex-1 h-2 rounded-full bg-sand/70 overflow-hidden">
+                          <div class="h-full bg-espresso rounded-full" style="width:${g.progress}%"></div>
+                        </div>
+                        <span class="text-xs font-medium w-9 text-right">${g.progress}%</span>
+                      </div>
+                      <input type="range" min="0" max="100" value="${g.progress}" onchange="updateGoalProgress('${g.id}', Number(this.value))" class="w-full mt-2" />
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    function addGoal(e) {
+      e.preventDefault();
+      state.goals.unshift({ id: 'g' + Date.now(), title: document.getElementById('goal-title').value.trim(), scope: document.getElementById('goal-scope').value, progress: 0 });
+      saveState(); render(); showToast('Dodano cel');
+    }
+    function updateGoalProgress(id, v) { state.goals = state.goals.map(g => g.id === id ? { ...g, progress: v } : g); saveState(); render(); }
+    function deleteGoal(id) { state.goals = state.goals.filter(g => g.id !== id); saveState(); render(); }
+
+    // =========================================================================
+    // WIDOK: BIEGANIE & GARMIN
+    // =========================================================================
+    function renderRunning() {
+      const totalKm = state.runs.reduce((s, r) => s + Number(r.distance || 0), 0);
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-soft">Zdrowie i ruch</p>
+              <h1 class="font-serif text-4xl font-medium">Bieganie & Regeneracja</h1>
+            </div>
+            <span class="glass-pill px-4 py-2 rounded-full text-xs">Łącznie: <strong class="font-serif text-lg">${totalKm.toFixed(1)} km</strong></span>
+          </div>
+
+          <section class="glass-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-serif text-2xl font-medium">Dane z zegarka (sen, energia, kroki)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${[
+                { label: 'Sen (h)', key: 'sleepHours', step: '0.1' },
+                { label: 'Body Battery', key: 'bodyBattery', step: '1' },
+                { label: 'Kroki', key: 'steps', step: '100' },
+                { label: 'Cel kroków', key: 'stepsGoal', step: '500' }
+              ].map(i => `
+                <div class="p-3 rounded-2xl glass-pill">
+                  <label class="block text-[10px] uppercase tracking-wider text-soft mb-1">${i.label}</label>
+                  <input type="number" step="${i.step}" value="${state.health[i.key] || 0}" onchange="updateHealth('${i.key}', Number(this.value))"
+                    class="w-full bg-transparent font-serif text-2xl font-medium focus:outline-none" />
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" value="${state.health.recordsNote || ''}" onchange="updateHealth('recordsNote', this.value)"
+                placeholder="Twoje rekordy / życiówki (opcjonalnie)..." class="rounded-full soft-input px-4 py-2 text-xs" />
+              <input type="text" value="${state.health.gearNote || ''}" onchange="updateHealth('gearNote', this.value)"
+                placeholder="Twój sprzęt: buty, zegarek (opcjonalnie)..." class="rounded-full soft-input px-4 py-2 text-xs" />
+            </div>
+          </section>
+
+          <section class="glass-card rounded-3xl p-5">
+            <h3 class="font-serif text-2xl font-medium mb-4">Dziennik biegów</h3>
+            <form onsubmit="addRun(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2 mb-4">
+              <input id="run-date" type="date" required class="col-span-2 sm:col-span-3 rounded-full soft-input px-3 py-2 text-xs" />
+              <input id="run-dist" type="number" step="0.1" required placeholder="km" class="sm:col-span-2 rounded-full soft-input px-3 py-2 text-xs" />
+              <input id="run-pace" type="text" placeholder="Tempo np. 6:00" class="sm:col-span-2 rounded-full soft-input px-3 py-2 text-xs" />
+              <input id="run-mood" type="text" placeholder="Samopoczucie" class="col-span-2 sm:col-span-3 rounded-full soft-input px-3 py-2 text-xs" />
+              <button type="submit" class="col-span-2 sm:col-span-2 rounded-full btn-primary py-2 text-xs font-medium">Dodaj</button>
+            </form>
+            <div class="space-y-2">
+              ${state.runs.length === 0 ? `<p class="text-xs text-soft text-center py-4">Brak zapisanych biegów.</p>` : state.runs.map(r => `
+                <div class="flex items-center justify-between p-3.5 rounded-2xl glass-pill">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-sand/70 flex flex-col items-center justify-center shrink-0">
+                      <span class="font-serif text-base font-semibold leading-none">${Number(r.distance).toFixed(1)}</span>
+                      <span class="text-[9px] uppercase">km</span>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium">${r.date} • ${r.pace || '—'}/km</p>
+                      <p class="text-xs text-soft">${r.mood || ''}</p>
+                    </div>
+                  </div>
+                  <button onclick="deleteRun('${r.id}')" class="p-1.5 text-soft"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+    function updateHealth(k, v) { state.health[k] = v; saveState(); showToast('Zapisano'); }
+    function addRun(e) {
+      e.preventDefault();
+      state.runs.unshift({
+        id: 'r' + Date.now(),
+        date: document.getElementById('run-date').value,
+        distance: Number(document.getElementById('run-dist').value),
+        pace: document.getElementById('run-pace').value.trim(),
+        mood: document.getElementById('run-mood').value.trim()
+      });
+      saveState(); render(); showToast('Dodano bieg');
+    }
+    function deleteRun(id) { state.runs = state.runs.filter(r => r.id !== id); saveState(); render(); }
+
+    // =========================================================================
+    // WIDOK: MINDFULNESS
+    // =========================================================================
+    function renderMindfulness() {
+      return `
+        <div class="space-y-5 fade-in">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-soft">Cisza i obecność</p>
+            <h1 class="font-serif text-4xl font-medium">Mindfulness & Refleksja</h1>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <section class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col items-center justify-center text-center">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-soft mb-1">Oddech 4–7–8</p>
+              <div class="relative w-44 h-44 flex items-center justify-center my-5">
+                <div class="absolute inset-0 rounded-full border border-taupe/35"></div>
+                <div id="breath-circle" class="breath-circle w-28 h-28 rounded-full glass-pill flex items-center justify-center shadow-soft">
+                  <span id="breath-label" class="font-serif text-xl">Gotowa</span>
+                </div>
+              </div>
+              <button id="breath-btn" onclick="toggleBreathTimer()" class="px-6 py-2.5 rounded-full btn-primary text-xs font-medium">Rozpocznij oddech</button>
+            </section>
+
+            <section class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-soft mb-1">Poranna intencja</label>
+                <textarea rows="2" onchange="updateMindfulness('morningIntention', this.value)" placeholder="Z czym wchodzę w ten dzień?"
+                  class="w-full rounded-2xl soft-input p-3 text-sm">${state.mindfulness.morningIntention || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-soft mb-1">Wieczorna refleksja</label>
+                <textarea rows="3" onchange="updateMindfulness('eveningReflection', this.value)" placeholder="Co było dziś dobre? Co sobie odpuszczam?"
+                  class="w-full rounded-2xl soft-input p-3 text-sm">${state.mindfulness.eveningReflection || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-soft mb-1.5">Wdzięczność (3 drobiazgi)</label>
+                <div class="space-y-2">
+                  ${[0,1,2].map(i => `
+                    <input type="text" value="${state.mindfulness.gratitude[i] || ''}" onchange="updateGratitude(${i}, this.value)"
+                      placeholder="${i + 1}. ..." class="w-full rounded-full soft-input px-4 py-2 text-xs" />
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+    function updateMindfulness(k, v) { state.mindfulness[k] = v; saveState(); showToast('Zapisano refleksję'); }
+    function updateGratitude(i, v) { state.mindfulness.gratitude[i] = v; saveState(); }
+    function toggleBreathTimer() { breathRunning ? stopBreathTimer() : startBreathTimer(); }
+    function startBreathTimer() {
+      breathRunning = true;
+      const btn = document.getElementById('breath-btn');
+      const label = document.getElementById('breath-label');
+      const circle = document.getElementById('breath-circle');
+      if (btn) btn.textContent = 'Zatrzymaj';
+      const steps = [
+        { text: 'Wdech...', scale: 'scale(1.26)', ms: 4000 },
+        { text: 'Zatrzymaj', scale: 'scale(1.26)', ms: 7000 },
+        { text: 'Wydech...', scale: 'scale(0.95)', ms: 8000 }
+      ];
+      let idx = 0;
+      const step = () => {
+        if (!breathRunning) return;
+        const s = steps[idx % steps.length];
+        if (label) label.textContent = s.text;
+        if (circle) circle.style.transform = s.scale;
+        idx++;
+        breathTimer = setTimeout(step, s.ms);
+      };
+      step();
+    }
+    function stopBreathTimer() {
+      breathRunning = false;
+      clearTimeout(breathTimer);
+      const btn = document.getElementById('breath-btn');
+      const label = document.getElementById('breath-label');
+      const circle = document.getElementById('breath-circle');
+      if (btn) btn.textContent = 'Rozpocznij oddech';
+      if (label) label.textContent = 'Gotowa';
+      if (circle) circle.style.transform = 'scale(1)';
+    }
+
+    // =========================================================================
+    // WIDOK: VISION BOARD (z przesyłaniem zdjęć z telefonu)
+    // =========================================================================
+    function renderVision() {
+      return `
+        <div class="space-y-5 fade-in">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-soft">Inspiracje 2027</p>
+            <h1 class="font-serif text-4xl font-medium">Vision Board</h1>
+          </div>
+
+          <form onsubmit="addVisionCard(event)" class="glass-card rounded-3xl p-5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="vb-title" type="text" required placeholder="Tytuł wizji" class="sm:col-span-5 rounded-full soft-input px-4 py-2.5 text-sm" />
+              <input id="vb-quote" type="text" placeholder="Krótki opis / cytat" class="sm:col-span-7 rounded-full soft-input px-4 py-2.5 text-sm" />
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <label for="vb-file" class="flex-1 cursor-pointer flex items-center justify-center gap-2 rounded-full border border-dashed border-taupe/70 glass-pill px-4 py-2.5 text-xs font-medium hover:opacity-85 transition">
+                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                <span id="vb-file-label">Wybierz zdjęcie z telefonu / galerii</span>
+                <input id="vb-file" type="file" accept="image/*" class="hidden" onchange="handleVisionImageUpload(event)" />
+              </label>
+              <button type="submit" class="sm:w-36 rounded-full btn-primary py-2.5 text-sm font-medium">Dodaj kartę</button>
+            </div>
+            <div id="vb-preview-wrap" class="${pendingVisionImageBase64 ? 'flex' : 'hidden'} items-center gap-3 p-2.5 rounded-2xl glass-pill">
+              <img id="vb-preview-img" src="${pendingVisionImageBase64}" alt="Podgląd" class="w-14 h-14 rounded-xl object-cover" />
+              <span class="text-xs flex-1">Zdjęcie gotowe do zapisania</span>
+              <button type="button" onclick="clearPendingVisionImage()" class="p-1.5 text-soft"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.visionBoard.length === 0 ? `<p class="text-xs text-soft col-span-full text-center py-6">Dodaj pierwszą kartę lub zdjęcie z telefonu, żeby stworzyć swoją tablicę 2027.</p>` : state.visionBoard.map(v => `
+              <div class="relative rounded-3xl overflow-hidden border border-white/50 shadow-card min-h-[220px] flex flex-col justify-end p-5"
+                style="background-color: ${v.color || '#E6D8C8'}; ${v.image ? `background-image: linear-gradient(to top, rgba(35,31,28,0.75), rgba(35,31,28,0.08)), url('${v.image}'); background-size: cover; background-position: center;` : ''}">
+                <button onclick="deleteVision('${v.id}')" class="absolute top-3 right-3 p-1.5 rounded-full bg-card/85 text-espresso"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                <div class="${v.image ? 'text-ivory' : 'text-espresso'}">
+                  <h3 class="font-serif text-2xl font-medium leading-tight">${v.title}</h3>
+                  ${v.quote ? `<p class="text-xs mt-1 opacity-90">${v.quote}</p>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function handleVisionImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          pendingVisionImageBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          const wrap = document.getElementById('vb-preview-wrap');
+          const pImg = document.getElementById('vb-preview-img');
+          if (wrap && pImg) { pImg.src = pendingVisionImageBase64; wrap.classList.remove('hidden'); wrap.classList.add('flex'); }
+          showToast('Zdjęcie przygotowane');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearPendingVisionImage() {
+      pendingVisionImageBase64 = '';
+      render();
+    }
+    function addVisionCard(e) {
+      e.preventDefault();
+      const palette = ['#E6D8C8', '#D8C7B4', '#EFE5D8', '#C9B9A6'];
+      state.visionBoard.unshift({
+        id: 'v' + Date.now(),
+        title: document.getElementById('vb-title').value.trim(),
+        quote: document.getElementById('vb-quote').value.trim(),
+        image: pendingVisionImageBase64 || '',
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+      pendingVisionImageBase64 = '';
+      saveState(); render(); showToast('Dodano kartę do Vision Boardu');
+    }
+    function deleteVision(id) { state.visionBoard = state.visionBoard.filter(v => v.id !== id); saveState(); render(); }
+
+    // =========================================================================
+    // WIDOK: WYDATKI
+    // =========================================================================
+    function renderExpenses() {
+      const total = state.finance.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const budget = Number(state.finance.monthlyBudget || 0);
+      const pct = budget > 0 ? Math.min(100, Math.round((total / budget) * 100)) : 0;
+      return `
+        <div class="space-y-5 fade-in">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-soft">Finanse osobiste</p>
+            <h1 class="font-serif text-4xl font-medium">Wydatki & Budżet</h1>
+          </div>
+
+          <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <p class="text-xs text-muted">Wydano</p>
+                <p class="font-serif text-4xl font-medium">${total.toFixed(2)} zł</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs text-soft">Budżet miesięczny:</label>
+                <input type="number" value="${budget || ''}" placeholder="0" onchange="updateBudget(Number(this.value))"
+                  class="w-28 rounded-full soft-input px-3 py-1.5 text-xs text-center" />
+                <span class="text-xs text-soft">zł</span>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full bg-sand/60 overflow-hidden">
+              <div class="h-full bg-espresso rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+          </section>
+
+          <section class="glass-card rounded-3xl p-5">
+            <form onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+              <input id="exp-title" type="text" required placeholder="Na co wydałaś?" class="sm:col-span-5 rounded-full soft-input px-4 py-2 text-sm" />
+              <select id="exp-cat" class="sm:col-span-3 rounded-full soft-input px-3 py-2 text-sm">
+                ${['Jedzenie', 'Zdrowie', 'Sport', 'Przyjemności', 'Inne'].map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+              <input id="exp-amount" type="number" step="0.01" required placeholder="Kwota zł" class="sm:col-span-2 rounded-full soft-input px-3 py-2 text-sm" />
+              <button type="submit" class="sm:col-span-2 rounded-full btn-primary py-2 text-sm font-medium">Dodaj</button>
+            </form>
+            <div class="space-y-2">
+              ${state.finance.expenses.length === 0 ? `<p class="text-xs text-soft text-center py-4">Brak zapisanych wydatków.</p>` : state.finance.expenses.map(e => `
+                <div class="flex items-center justify-between p-3.5 rounded-2xl glass-pill">
+                  <div>
+                    <p class="text-sm font-medium">${e.title}</p>
+                    <p class="text-[11px] text-soft">${e.category} • ${e.date}</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-sm font-medium">${Number(e.amount).toFixed(2)} zł</span>
+                    <button onclick="deleteExpense('${e.id}')" class="text-soft"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+    function updateBudget(v) { state.finance.monthlyBudget = v; saveState(); render(); }
+    function addExpense(e) {
+      e.preventDefault();
+      state.finance.expenses.unshift({
+        id: 'e' + Date.now(),
+        title: document.getElementById('exp-title').value.trim(),
+        category: document.getElementById('exp-cat').value,
+        amount: Number(document.getElementById('exp-amount').value),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState(); render(); showToast('Dodano wydatek');
+    }
+    function deleteExpense(id) { state.finance.expenses = state.finance.expenses.filter(e => e.id !== id); saveState(); render(); }
+
+    // =========================================================================
+    // WIDOK: ASYSTENT (CZAT AI)
+    // =========================================================================
+    function renderAssistant() {
+      const chips = ['Co mam dziś w planie?', 'Mam okres', 'Jestem zmęczona', 'Przełóż bieg na jutro', 'Podsumuj wydatki'];
+      return `
+        <div class="space-y-4 fade-in">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-soft">Osobisty towarzysz</p>
+            <h1 class="font-serif text-4xl font-medium">Asystent 2027</h1>
+          </div>
+          <section class="glass-card rounded-3xl overflow-hidden flex flex-col" style="height: 62vh; min-height: 380px;">
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+              ${(state.chatHistory || []).map(m => `
+                <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[85%] rounded-3xl px-4 py-2.5 text-sm leading-relaxed ${m.sender === 'user' ? 'btn-primary rounded-br-md' : 'glass-pill rounded-bl-md'}">
+                    <p class="whitespace-pre-line">${m.text}</p>
+                    <span class="block text-[10px] opacity-65 mt-1">${m.time || ''}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="px-4 pb-2 flex gap-1.5 overflow-x-auto">
+              ${chips.map(c => `<button onclick="processUserMessage('${c}')" class="shrink-0 px-3 py-1 rounded-full glass-pill text-xs hover:opacity-80">${c}</button>`).join('')}
+            </div>
+            <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-white/40 flex gap-2">
+              <input id="chat-input" type="text" required placeholder="Napisz do asystenta..." class="flex-1 rounded-full soft-input px-4 py-2.5 text-sm" />
+              <button type="submit" class="w-11 h-11 rounded-full btn-primary flex items-center justify-center shrink-0">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      processUserMessage(text);
+    }
+
+    function processUserMessage(text) {
+      const time = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+      state.chatHistory.push({ id: 'm' + Date.now(), sender: 'user', text, time });
+      state.chatHistory.push({ id: 'm' + (Date.now() + 1), sender: 'ai', text: generateReply(text), time });
+      saveState();
+      render();
+      setTimeout(() => {
+        const box = document.getElementById('chat-messages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }, 30);
+    }
+
+    function generateReply(raw) {
+      const m = raw.toLowerCase();
+      const addMatch = raw.match(/(?:dodaj zadanie|dodaj|przypomnij mi)[:\s]+(.+)/i);
+      if (addMatch && addMatch[1]) {
+        const title = addMatch[1].trim();
+        state.tasks.push({ id: 't' + Date.now(), title, time: '15:00', priority: 'medium', tag: 'Planer', done: false });
+        showToast('Dodano zadanie do planu');
+        return `Dodałam do planu na dziś: „${title}”.`;
+      }
+      if (m.includes('okres') || m.includes('cykl')) {
+        state.checkIn.onPeriod = true;
+        state.checkIn.energy = Math.min(state.checkIn.energy, 2);
+        swapRunForWalk();
+        return `Włączyłam tryb „Mam okres” (dzień ${state.checkIn.periodDay}) i obniżyłam energię do 2/5. Bądź dziś dla siebie łagodna — odpoczynek to też dbanie o formę.`;
+      }
+      if (m.includes('zmęczon') || m.includes('chora') || m.includes('brak energii')) {
+        state.checkIn.healthStatus = m.includes('chora') ? 'Chora' : 'Zmęczona';
+        state.checkIn.energy = Math.min(state.checkIn.energy, 2);
+        postponeLowPriorityTasks();
+        return `Zmieniłam Twój status na „${state.checkIn.healthStatus}” (energia 2/5) i odciążyłam plan z opcjonalnych zadań.`;
+      }
+      if (m.includes('bieg') && (m.includes('przełóż') || m.includes('spacer') || m.includes('odwołaj'))) {
+        swapRunForWalk();
+        return 'Zamieniłam zaplanowany bieg na łagodny spacer i rozciąganie.';
+      }
+      if (m.includes('wydatk') || m.includes('budżet')) {
+        const total = state.finance.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        return `Twoje zapisane wydatki to ${total.toFixed(2)} zł (budżet: ${state.finance.monthlyBudget || 0} zł).`;
+      }
+      if (m.includes('plan') || m.includes('zadani')) {
+        const open = state.tasks.filter(t => !t.done);
+        if (open.length === 0) return 'Nie masz żadnych otwartych zadań na dziś.';
+        return `Na dziś masz ${open.length} zadań:\n` + open.map(t => `• ${t.time || ''} ${t.title}`).join('\n');
+      }
+      return 'Rozumiem. Możesz napisać np. „Dodaj zadanie: ...”, „Mam okres”, „Jestem zmęczona”, „Przełóż bieg na jutro” albo „Podsumuj wydatki”.';
+    }
+
+    // =========================================================================
+    // RENDER GŁÓWNY
+    // =========================================================================
+    function render() {
+      applyTheme();
+      renderNavigation();
+      const container = document.getElementById('view-container');
+      const floatBtn = document.getElementById('floating-assistant-btn');
+      if (floatBtn) floatBtn.classList.toggle('hidden', state.activeTab === 'assistant');
+
+      switch (state.activeTab) {
+        case 'today': container.innerHTML = renderToday(); break;
+        case 'goals': container.innerHTML = renderGoals(); break;
+        case 'running': container.innerHTML = renderRunning(); break;
+        case 'mindfulness': container.innerHTML = renderMindfulness(); break;
+        case 'vision': container.innerHTML = renderVision(); break;
+        case 'expenses': container.innerHTML = renderExpenses(); break;
+        case 'assistant': container.innerHTML = renderAssistant(); break;
+        default: container.innerHTML = renderToday();
+      }
+      lucide.createIcons();
+    }
+
+    window.addEventListener('load', render);
+  </script>
+</body>
+</html>
